@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rich Class Family Salon | Premium Hair & Skin — Sinhgad Road, Pune</title>
+<meta name="description" content="Rich Class Family Salon — Pune's destination for Nanoplastia, Hair Botox, and premium grooming on Sinhgad Road, Nanded City. 4.9★ | 302+ Reviews.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#130A05;--black2:#1E0F07;
+  --orange:#FC5912;--orange-light:rgba(252,89,18,.09);--orange-mid:rgba(252,89,18,.18);--orange-border:rgba(252,89,18,.28);
+  --white:#FFFFFF;--off-white:#FBF8F5;--soft-gray:#F4EFE9;--border:#EAE3DA;
+  --text-main:#1A0C04;--text-muted:#8A6E5E;--text-light:#BFA898;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--white);color:var(--text-main);font-family:'Plus Jakarta Sans',sans-serif;overflow-x:hidden;cursor:none}
+
+/* ── INTRO SCREEN ── */
+#intro{
+  position:fixed;inset:0;z-index:9000;
+  background:#0d0602;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:opacity .8s ease,visibility .8s ease;
+  overflow:hidden;
+}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+#intro::before{
+  content:'';position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:700px;height:700px;
+  background:radial-gradient(circle,rgba(252,89,18,.11) 0%,transparent 65%);
+  pointer-events:none;
+  animation:introPulse 2.5s ease-in-out infinite;
+}
+@keyframes introPulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.12)}}
+.intro-lines{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.intro-line{position:absolute;height:1px;background:linear-gradient(90deg,transparent,rgba(252,89,18,.14),transparent);width:100%;opacity:0;animation:lineSlide .8s ease forwards}
+.intro-line:nth-child(1){top:28%;animation-delay:.2s}
+.intro-line:nth-child(2){top:50%;animation-delay:.4s}
+.intro-line:nth-child(3){top:72%;animation-delay:.6s}
+@keyframes lineSlide{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+.intro-corner{position:absolute;width:56px;height:56px;opacity:0;animation:cornerFade .6s .3s ease forwards}
+.intro-corner.tl{top:28px;left:28px;border-top:2px solid rgba(252,89,18,.35);border-left:2px solid rgba(252,89,18,.35)}
+.intro-corner.tr{top:28px;right:28px;border-top:2px solid rgba(252,89,18,.35);border-right:2px solid rgba(252,89,18,.35)}
+.intro-corner.bl{bottom:28px;left:28px;border-bottom:2px solid rgba(252,89,18,.35);border-left:2px solid rgba(252,89,18,.35)}
+.intro-corner.br{bottom:28px;right:28px;border-bottom:2px solid rgba(252,89,18,.35);border-right:2px solid rgba(252,89,18,.35)}
+@keyframes cornerFade{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+.intro-graphic{opacity:0;animation:introGraphic .9s .05s cubic-bezier(.16,1,.3,1) forwards;margin-bottom:32px}
+@keyframes introGraphic{from{opacity:0;transform:translateY(40px) scale(.8)}to{opacity:1;transform:translateY(0) scale(1)}}
+.intro-logo{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(48px,8vw,80px);
+  font-weight:900;color:var(--white);
+  opacity:0;animation:introText .7s .5s cubic-bezier(.16,1,.3,1) forwards;
+  letter-spacing:-3px;line-height:1;text-align:center;
+}
+.intro-logo span{color:var(--orange);font-style:italic}
+.intro-tagline{
+  font-size:clamp(12px,1.5vw,14px);letter-spacing:6px;text-transform:uppercase;
+  color:rgba(255,255,255,.3);opacity:0;
+  animation:introText .6s .75s cubic-bezier(.16,1,.3,1) forwards;
+  margin-top:14px;text-align:center;
+}
+@keyframes introText{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.intro-divider{
+  width:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--orange),transparent);
+  opacity:0;animation:introLine .8s .9s ease forwards;margin:22px auto;
+}
+@keyframes introLine{from{width:0;opacity:0}to{width:220px;opacity:1}}
+.intro-sub{
+  font-size:clamp(10px,1.1vw,11px);letter-spacing:3.5px;text-transform:uppercase;
+  color:rgba(255,255,255,.22);opacity:0;
+  animation:introText .5s 1.1s ease forwards;text-align:center;
+}
+.intro-bar{
+  width:260px;height:2px;background:rgba(255,255,255,.07);border-radius:2px;overflow:hidden;
+  opacity:0;animation:introText .4s 1.2s ease forwards;margin-top:28px;
+}
+.intro-bar-fill{
+  height:100%;background:linear-gradient(90deg,var(--orange),#ff8c5a);
+  width:0;border-radius:2px;animation:fillBar 1.6s 1.2s cubic-bezier(.4,0,.2,1) forwards;
+}
+@keyframes fillBar{0%{width:0}100%{width:100%}}
+
+/* ── CURSOR ── */
+.cursor{width:10px;height:10px;background:var(--orange);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:8999;transform:translate(-50%,-50%);transition:width .25s,height .25s}
+.cursor-ring{width:34px;height:34px;border:1.5px solid var(--orange);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:8998;transform:translate(-50%,-50%);opacity:.4;transition:width .3s,height .3s,opacity .3s}
+.cursor.big{width:18px;height:18px}
+.cursor-ring.big{width:52px;height:52px;opacity:.15}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;transition:background .4s,padding .35s,box-shadow .4s}
+nav.scrolled{background:rgba(255,255,255,.92);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);padding:14px 6%;box-shadow:0 1px 0 var(--border),0 8px 32px rgba(19,10,5,.06)}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+.logo-icon{width:40px;height:40px;background:var(--black);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;font-size:14px;color:var(--orange);flex-shrink:0;transition:background .3s}
+nav.scrolled .logo-icon{background:var(--orange);color:var(--white)}
+.logo-text{font-family:'Playfair Display',serif;font-weight:700;font-size:16px;line-height:1.2;color:var(--black)}
+.logo-text span{color:var(--text-muted);display:block;font-size:9px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;letter-spacing:3px;text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{color:var(--text-main);text-decoration:none;font-size:14px;font-weight:500;opacity:.6;transition:opacity .2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1.5px;background:var(--orange);transition:width .3s}
+.nav-links a:hover{opacity:1}
+.nav-links a:hover::after{width:100%}
+.nav-cta{background:var(--orange)!important;color:var(--white)!important;padding:11px 22px!important;border-radius:6px;opacity:1!important;font-weight:600!important;font-size:13px!important;transition:background .3s,transform .2s,box-shadow .3s!important;min-height:42px;display:flex!important;align-items:center}
+.nav-cta::after{display:none!important}
+.nav-cta:hover{background:#e04d0f!important;transform:translateY(-1px)!important;box-shadow:0 8px 24px rgba(252,89,18,.3)!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:none;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--black);border-radius:2px;transition:.3s}
+.mobile-nav{display:none;position:fixed;inset:0;background:rgba(255,255,255,.97);z-index:199;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+.mobile-nav.open{display:flex}
+.mobile-nav a{color:var(--black);text-decoration:none;font-family:'Playfair Display',serif;font-size:28px;font-weight:700;transition:color .2s}
+.mobile-nav a:hover{color:var(--orange)}
+.mobile-nav .close-btn{position:absolute;top:24px;right:6%;font-size:26px;background:none;border:none;color:var(--black);cursor:none}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:130px 6% 80px;gap:60px;position:relative;overflow:hidden;background:var(--off-white)}
+.hero-bg-orb{position:absolute;border-radius:50%;pointer-events:none}
+.hero-bg-orb.o1{top:-140px;right:-140px;width:600px;height:600px;background:radial-gradient(circle,rgba(252,89,18,.07),transparent 70%);animation:breathe 7s ease-in-out infinite}
+.hero-bg-orb.o2{bottom:-80px;left:25%;width:300px;height:300px;background:radial-gradient(circle,rgba(252,89,18,.05),transparent 70%);animation:breathe 9s ease-in-out infinite reverse}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+
+/* Floating salon icons */
+.hero-floating-icons{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fi{position:absolute;opacity:0;animation:floatUp 8s ease-in-out infinite}
+.fi:nth-child(1){left:5%;bottom:-10%;animation-delay:0s;animation-duration:9s}
+.fi:nth-child(2){left:18%;bottom:-10%;animation-delay:1.5s;animation-duration:11s}
+.fi:nth-child(3){left:35%;bottom:-10%;animation-delay:3s;animation-duration:8s}
+.fi:nth-child(4){right:8%;bottom:-10%;animation-delay:2s;animation-duration:10s}
+.fi:nth-child(5){right:22%;bottom:-10%;animation-delay:4s;animation-duration:9s}
+@keyframes floatUp{0%{opacity:0;transform:translateY(0) rotate(0deg) scale(.8)}10%{opacity:.25}90%{opacity:.1}100%{opacity:0;transform:translateY(-110vh) rotate(360deg) scale(1.2)}}
+
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--white);border:1px solid var(--border);padding:8px 16px;border-radius:100px;font-size:11px;font-weight:700;color:var(--orange);letter-spacing:2px;text-transform:uppercase;margin-bottom:28px;box-shadow:0 2px 12px rgba(19,10,5,.06)}
+.hero-badge::before{content:'✦';font-size:9px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(38px,5.2vw,72px);font-weight:900;line-height:1.06;letter-spacing:-1.5px;color:var(--black);margin-bottom:24px}
+.hero h1 em{font-style:italic;color:var(--orange)}
+.hero-sub{font-size:clamp(15px,1.5vw,17px);color:var(--text-muted);line-height:1.78;max-width:440px;margin-bottom:40px;font-weight:400}
+.hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.btn-primary{background:var(--black);color:var(--white);padding:16px 32px;border-radius:6px;text-decoration:none;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:10px;min-height:52px;position:relative;overflow:hidden;transition:color .35s}
+.btn-primary::before{content:'';position:absolute;inset:0;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.btn-primary>*{position:relative;z-index:1}
+.btn-primary .arr{transition:transform .3s}
+.btn-primary:hover::before{transform:scaleX(1)}
+.btn-primary:hover .arr{transform:translateX(5px)}
+.btn-secondary{color:var(--black);text-decoration:none;font-size:14px;font-weight:500;opacity:.5;display:flex;align-items:center;gap:6px;min-height:52px;transition:opacity .2s,border-color .2s;border-bottom:1px solid transparent}
+.btn-secondary:hover{opacity:1;border-color:var(--black)}
+.hero-stats{display:flex;gap:28px;margin-top:44px;padding-top:28px;border-top:1px solid var(--border)}
+.stat-num{font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--orange);line-height:1}
+.stat-label{font-size:11px;color:var(--text-muted);margin-top:4px;letter-spacing:.5px}
+
+/* Hero SVG visual panel */
+.hero-right{position:relative;z-index:2;display:flex;justify-content:center;align-items:center}
+.hero-visual{width:100%;max-width:480px;aspect-ratio:3/4;border-radius:20px;background:linear-gradient(160deg,#2a1b12,#130a05);overflow:hidden;position:relative;box-shadow:0 40px 100px rgba(19,10,5,.18)}
+.hero-svg-scene{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.hero-tag{position:absolute;bottom:20px;left:18px;right:18px;z-index:2;background:rgba(255,255,255,.93);backdrop-filter:blur(20px);border-radius:12px;padding:15px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 8px 32px rgba(19,10,5,.12)}
+.hero-tag-icon{width:38px;height:38px;background:var(--orange);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.hero-tag-text strong{color:var(--black);font-size:14px;display:block;font-weight:600}
+.hero-tag-text span{color:var(--text-muted);font-size:12px}
+.hero-float-badge{position:absolute;top:22px;right:-12px;background:var(--orange);color:var(--white);padding:13px 17px;border-radius:12px;text-align:center;font-family:'Playfair Display',serif;font-weight:900;font-size:22px;line-height:1;z-index:3;box-shadow:0 12px 32px rgba(252,89,18,.4)}
+.hero-float-badge small{display:block;font-size:9px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;letter-spacing:2px;margin-top:4px}
+
+/* ── MARQUEE ── */
+.marquee-wrap{padding:16px 0;overflow:hidden;background:var(--black);border-top:3px solid var(--orange)}
+.marquee-track{display:flex;width:max-content;animation:marquee 22s linear infinite}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.marquee-item{display:flex;align-items:center;gap:8px;white-space:nowrap;padding:0 34px;font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.4)}
+.marquee-item .dot{width:4px;height:4px;background:var(--orange);border-radius:50%;flex-shrink:0}
+.marquee-item strong{color:var(--white)}
+
+/* ── SECTIONS ── */
+section{padding:100px 6%}
+.section-tag{display:inline-flex;align-items:center;gap:10px;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-bottom:14px}
+.section-tag::before{content:'';width:20px;height:2px;background:var(--orange);border-radius:2px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,54px);font-weight:900;line-height:1.1;letter-spacing:-.5px;color:var(--black);margin-bottom:16px}
+.section-title span{color:var(--orange);font-style:italic}
+.section-sub{font-size:16px;color:var(--text-muted);line-height:1.75;max-width:520px;font-weight:400}
+
+/* ── BENTO SERVICES ── */
+.services-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:52px;flex-wrap:wrap;gap:20px}
+.bento-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.bento-card{background:var(--soft-gray);border:1px solid var(--border);border-radius:16px;padding:30px;position:relative;overflow:hidden;transition:border-color .4s,box-shadow .4s,transform .4s,background .3s;cursor:none}
+.bento-card::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(252,89,18,.07) 0%,transparent 55%);opacity:0;transition:opacity .4s;pointer-events:none}
+.bento-card:hover::after{opacity:1}
+.bento-card:hover{border-color:var(--orange-border);box-shadow:0 16px 48px rgba(252,89,18,.1);transform:translateY(-4px);background:var(--white)}
+.bento-card.featured{background:var(--black);border-color:transparent}
+.bento-card.featured .service-name{color:var(--white)}
+.bento-card.featured .service-desc{color:rgba(255,255,255,.5)}
+.bento-card.featured .price-item{color:rgba(255,255,255,.4);border-color:rgba(255,255,255,.07)}
+.bento-card.featured:hover{background:var(--black2)}
+.bento-1{grid-column:span 7}.bento-2{grid-column:span 5}
+.bento-3{grid-column:span 4}.bento-4{grid-column:span 4}.bento-5{grid-column:span 4}
+.bento-6{grid-column:span 6}.bento-7{grid-column:span 6}
+.service-icon{width:48px;height:48px;background:var(--orange-light);border:1px solid var(--orange-border);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:18px;transition:background .3s,transform .3s}
+.bento-card.featured .service-icon{background:rgba(252,89,18,.14);border-color:rgba(252,89,18,.3)}
+.bento-card:hover .service-icon{background:var(--orange-mid);transform:scale(1.07)}
+.service-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:800;color:var(--black);margin-bottom:10px}
+.bento-card.featured .service-name{font-size:23px}
+.service-desc{font-size:14px;color:var(--text-muted);line-height:1.7}
+.service-tag{display:inline-block;margin-top:14px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--orange);font-weight:700}
+.price-item{display:flex;justify-content:space-between;font-size:13px;color:var(--text-muted);padding:8px 0;border-bottom:1px solid var(--border)}
+.price-item:last-child{border-bottom:none}
+.price-item .price{color:var(--orange);font-weight:700;font-family:'Playfair Display',serif}
+
+/* ── SALON GRAPHIC STRIP ── */
+.salon-graphic-strip{
+  background:var(--black);
+  padding:60px 6%;
+  overflow:hidden;
+  position:relative;
+}
+.salon-graphic-strip::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(252,89,18,.08),transparent 70%);pointer-events:none}
+.sgstrip-title{text-align:center;font-family:'Playfair Display',serif;font-size:13px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:44px}
+.sgstrip-row{display:flex;justify-content:center;align-items:center;gap:40px;flex-wrap:wrap}
+.sg-item{display:flex;flex-direction:column;align-items:center;gap:14px;opacity:.0;animation:fadeUpItem .7s ease forwards}
+@keyframes fadeUpItem{to{opacity:1;transform:none}}
+.sg-item.vis{animation:fadeUpSlow .6s ease forwards}
+@keyframes fadeUpSlow{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.sg-circle{
+  width:80px;height:80px;border-radius:50%;
+  border:1.5px solid rgba(252,89,18,.25);
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color .3s,transform .3s,background .3s;
+  position:relative;overflow:hidden;
+}
+.sg-circle::before{content:'';position:absolute;inset:0;background:rgba(252,89,18,.06);border-radius:50%;transition:background .3s}
+.sg-circle:hover{border-color:var(--orange);transform:scale(1.08)}
+.sg-circle:hover::before{background:rgba(252,89,18,.15)}
+.sg-label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.4);text-align:center;font-weight:600}
+
+/* ── BEFORE/AFTER ── */
+.ba-section{background:var(--soft-gray)}
+.ba-container{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.ba-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--border);user-select:none;aspect-ratio:4/5;box-shadow:0 24px 64px rgba(19,10,5,.1)}
+.ba-img{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px}
+.ba-before{background:linear-gradient(135deg,#e8ddd5,#d4c5b8)}
+.ba-after{background:linear-gradient(135deg,var(--black),#3a1f0c);clip-path:inset(0 50% 0 0);transition:clip-path .04s}
+.ba-lbl{position:absolute;top:16px;z-index:2;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;padding:7px 14px;border-radius:100px;font-weight:700}
+.ba-lbl.before{left:16px;background:var(--white);color:var(--text-muted);border:1px solid var(--border)}
+.ba-lbl.after{right:16px;background:var(--orange);color:var(--white)}
+.ba-handle{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);width:2px;background:var(--white);z-index:3;cursor:ew-resize;transition:left .04s}
+.ba-handle::before{content:'⟺';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;background:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--black);font-size:16px;box-shadow:0 4px 20px rgba(19,10,5,.2)}
+.ba-feats{display:flex;flex-direction:column;gap:12px;margin-top:30px}
+.ba-feat{display:flex;align-items:flex-start;gap:14px;padding:18px 20px;background:var(--white);border:1px solid var(--border);border-radius:12px;transition:border-color .3s,box-shadow .3s,transform .3s}
+.ba-feat:hover{border-color:var(--orange-border);box-shadow:0 8px 24px rgba(252,89,18,.08);transform:translateX(4px)}
+.ba-feat-ico{font-size:18px;flex-shrink:0;margin-top:1px}
+.ba-feat strong{display:block;font-size:14px;color:var(--black);margin-bottom:3px;font-weight:600}
+.ba-feat span{font-size:13px;color:var(--text-muted)}
+
+/* ── PRICING ── */
+.pricing-section{background:var(--black)}
+.pricing-section .section-tag{color:var(--orange)}
+.pricing-section .section-title{color:var(--white)}
+.pricing-section .section-sub{color:rgba(255,255,255,.4)}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px}
+.pricing-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s,transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s}
+.pricing-card:hover{border-color:var(--orange-border);transform:translateY(-6px);box-shadow:0 24px 60px rgba(252,89,18,.15)}
+.pricing-card.popular{border-color:rgba(252,89,18,.4);background:rgba(252,89,18,.06);transform:translateY(-8px);box-shadow:0 24px 60px rgba(252,89,18,.18)}
+.pricing-card.popular:hover{transform:translateY(-14px)}
+.pc-top{padding:26px 26px 0}
+.popular-pill{display:inline-block;background:var(--orange);color:var(--white);font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;padding:5px 12px;border-radius:100px;margin-bottom:14px}
+.pc-title{font-family:'Playfair Display',serif;font-size:19px;font-weight:800;color:var(--white);margin-bottom:8px}
+.pc-services{font-size:13px;color:rgba(255,255,255,.38);line-height:1.6;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.07)}
+.pc-price{padding:20px 26px 0;display:flex;align-items:baseline;gap:3px}
+.pc-currency{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--orange)}
+.pc-amount{font-family:'Playfair Display',serif;font-size:50px;font-weight:900;color:var(--white);line-height:1;letter-spacing:-2px}
+.pricing-card.popular .pc-amount{color:var(--orange)}
+.pc-note{padding:5px 26px 20px;font-size:12px;color:rgba(255,255,255,.28)}
+.pc-footer{padding:0 26px 26px;margin-top:auto}
+.btn-bk{width:100%;background:transparent;border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.65);padding:13px;border-radius:8px;font-size:13px;font-weight:600;letter-spacing:.5px;cursor:none;transition:all .3s;min-height:48px;font-family:'Plus Jakarta Sans',sans-serif}
+.btn-bk:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.28);color:var(--white)}
+.pricing-card.popular .btn-bk{background:var(--orange);border-color:var(--orange);color:var(--white);box-shadow:0 8px 28px rgba(252,89,18,.35)}
+.pricing-card.popular .btn-bk:hover{background:#e04d0f;box-shadow:0 12px 36px rgba(252,89,18,.45)}
+.pricing-footnote{text-align:center;margin-top:36px;font-size:13px;color:rgba(255,255,255,.28)}
+.pricing-footnote strong{color:var(--orange)}
+
+/* ── STYLISTS — completely rebuilt ── */
+.stylists-section{background:var(--off-white);padding:100px 6%}
+.stylists-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:52px}
+
+.stylist-card{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:24px;
+  overflow:hidden;
+  transition:border-color .4s,transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s;
+  opacity:1;
+  transform:none;
+}
+.stylist-card:hover{
+  border-color:var(--orange-border);
+  transform:translateY(-8px);
+  box-shadow:0 32px 80px rgba(252,89,18,.12);
+}
+
+/* Stylist illustration panel */
+.stylist-panel{
+  height:280px;
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(135deg,#1a0e07 0%,#2d1508 100%);
+}
+.stylist-panel svg{width:100%;height:100%}
+.stylist-panel-badge{
+  position:absolute;bottom:16px;right:16px;
+  background:var(--orange);color:var(--white);
+  font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  padding:7px 14px;border-radius:100px;
+  box-shadow:0 4px 16px rgba(252,89,18,.4);
+  z-index:2;
+}
+
+.stylist-body{padding:26px 28px 28px}
+.stylist-name{font-family:'Playfair Display',serif;font-size:26px;font-weight:900;color:var(--black);margin-bottom:4px}
+.stylist-role{font-size:10px;color:var(--orange);letter-spacing:2.5px;text-transform:uppercase;font-weight:700;margin-bottom:14px}
+.stylist-quote{
+  font-size:14px;color:var(--text-muted);line-height:1.75;margin-bottom:20px;
+  font-style:italic;padding:16px 18px;
+  background:var(--soft-gray);border-left:3px solid var(--orange);border-radius:0 8px 8px 0;
+}
+.stylist-tags{display:flex;flex-wrap:wrap;gap:7px}
+.s-tag{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--black);background:var(--soft-gray);border:1px solid var(--border);padding:6px 14px;border-radius:100px;font-weight:600;transition:all .25s}
+.s-tag:hover{background:var(--orange);color:var(--white);border-color:var(--orange)}
+
+/* ── REVIEWS ── */
+.reviews-section{background:var(--soft-gray)}
+.review-overall{display:flex;align-items:center;gap:28px;padding:30px 38px;background:var(--black);border-radius:20px;margin-bottom:40px;flex-wrap:wrap;box-shadow:0 16px 48px rgba(19,10,5,.1)}
+.overall-score{font-family:'Playfair Display',serif;font-size:80px;font-weight:900;color:var(--orange);line-height:1;flex-shrink:0}
+.stars{display:flex;gap:4px;margin-bottom:8px}
+.star{color:var(--orange);font-size:17px}
+.ov-sub{font-size:16px;color:rgba(255,255,255,.7);font-weight:500}
+.ov-count{font-size:13px;color:rgba(255,255,255,.35);margin-top:4px}
+.ov-badge{font-size:13px;color:var(--orange);font-weight:600;margin-top:8px}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.reviews-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.reviews-grid{grid-template-columns:1fr}}
+.review-card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:26px;transition:border-color .3s,transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s;display:flex;flex-direction:column;}
+.review-card:hover{border-color:var(--orange-border);transform:translateY(-4px);box-shadow:0 16px 48px rgba(252,89,18,.08)}
+.rv-stars{display:flex;gap:3px;margin-bottom:14px;flex-shrink:0}
+.rv-txt{font-size:14px;color:var(--text-main);line-height:1.75;margin-bottom:20px;font-style:italic;flex:1}
+.rv-author{display:flex;align-items:center;gap:12px;flex-shrink:0;padding-top:16px;border-top:1px solid var(--border);margin-top:auto}
+.rv-avatar{width:40px;height:40px;background:var(--orange-light);border:1px solid var(--orange-border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:800;font-size:16px;color:var(--orange);flex-shrink:0}
+.rv-info strong{display:block;font-size:14px;color:var(--black);font-weight:600}
+.rv-info span{font-size:12px;color:var(--text-muted)}
+
+/* ── CONTACT ── */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start;margin-top:52px}
+.contact-info{display:flex;flex-direction:column;gap:14px}
+.contact-item{display:flex;align-items:flex-start;gap:16px;padding:20px;background:var(--white);border:1px solid var(--border);border-radius:12px;transition:border-color .3s,box-shadow .3s}
+.contact-item:hover{border-color:var(--orange-border);box-shadow:0 8px 28px rgba(252,89,18,.08)}
+.contact-ico{width:42px;height:42px;background:var(--orange-light);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.ct strong{display:block;font-size:10px;color:var(--text-light);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px}
+.ct a,.ct p{color:var(--black);text-decoration:none;font-size:15px;font-weight:500;transition:color .2s}
+.ct a:hover{color:var(--orange)}
+.map-wrap{border-radius:18px;overflow:hidden;border:1px solid var(--border);height:420px;box-shadow:0 16px 48px rgba(19,10,5,.08)}
+.map-wrap iframe{width:100%;height:100%;border:none}
+
+/* ── CTA ── */
+.cta-section{text-align:center;padding:120px 6%;background:var(--black);position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:400px;background:radial-gradient(ellipse,rgba(252,89,18,.1),transparent 70%);pointer-events:none}
+.cta-section .section-tag{justify-content:center;color:var(--orange)}
+.cta-section .section-title{color:var(--white)}
+.cta-section .section-sub{margin:0 auto 40px;color:rgba(255,255,255,.4)}
+.cta-btns{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+.btn-wa{background:#25D366;color:var(--white);padding:16px 32px;border-radius:6px;text-decoration:none;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px;transition:all .3s;min-height:52px}
+.btn-wa:hover{background:#1EB85A;transform:translateY(-2px);box-shadow:0 10px 28px rgba(37,211,102,.3)}
+.btn-call-out{background:transparent;border:1px solid rgba(255,255,255,.2);color:var(--white);padding:16px 32px;border-radius:6px;text-decoration:none;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px;transition:all .3s;min-height:52px}
+.btn-call-out:hover{border-color:var(--orange);background:rgba(252,89,18,.06)}
+
+/* ── FOOTER ── */
+footer{background:#0a0401;border-top:1px solid rgba(255,255,255,.04);padding:60px 6% 32px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;margin-bottom:44px}
+.f-desc{font-size:13px;color:rgba(255,255,255,.28);line-height:1.75;max-width:240px;margin-bottom:22px}
+.f-social{display:flex;gap:10px}
+.soc{width:34px;height:34px;border:1px solid rgba(255,255,255,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;color:rgba(255,255,255,.3);text-decoration:none;transition:all .3s}
+.soc:hover{border-color:var(--orange);color:var(--orange)}
+.f-head{font-size:10px;font-weight:700;color:var(--white);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:18px}
+.f-links{display:flex;flex-direction:column;gap:10px}
+.f-links a{font-size:13px;color:rgba(255,255,255,.28);text-decoration:none;transition:color .2s}
+.f-links a:hover{color:rgba(255,255,255,.75)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:26px;border-top:1px solid rgba(255,255,255,.04);flex-wrap:wrap;gap:10px}
+.footer-bottom p{font-size:12px;color:rgba(255,255,255,.2)}
+.footer-bottom strong{color:rgba(255,255,255,.45)}
+
+/* ── FLOATING ── */
+.floating-dock{position:fixed;bottom:24px;right:24px;display:flex;flex-direction:column;gap:10px;z-index:190}
+.float-btn{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;text-decoration:none;box-shadow:0 4px 18px rgba(0,0,0,.2);transition:transform .3s,box-shadow .3s;cursor:none}
+.float-btn:hover{transform:scale(1.12)}
+.float-wa{background:#25D366}
+.float-wa:hover{box-shadow:0 8px 28px rgba(37,211,102,.4)}
+.float-call{background:var(--orange)}
+.float-call:hover{box-shadow:0 8px 28px rgba(252,89,18,.4)}
+.mobile-sticky{display:none;position:fixed;bottom:0;left:0;right:0;z-index:180;padding:10px 14px;background:rgba(255,255,255,.96);backdrop-filter:blur(20px);border-top:1px solid var(--border);gap:10px;box-shadow:0 -4px 24px rgba(19,10,5,.08)}
+.mobile-sticky a{flex:1;padding:13px;border-radius:8px;text-align:center;font-size:13px;font-weight:600;text-decoration:none;min-height:48px;display:flex;align-items:center;justify-content:center;gap:6px}
+.m-wa{background:#25D366;color:white}
+.m-call{background:var(--orange);color:white}
+
+/* ── SCROLL ANIMATIONS ── */
+.fade-up{opacity:0;transform:translateY(38px);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1)}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.fade-left{opacity:0;transform:translateX(-38px);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1)}
+.fade-left.visible{opacity:1;transform:translateX(0)}
+.fade-right{opacity:0;transform:translateX(38px);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1)}
+.fade-right.visible{opacity:1;transform:translateX(0)}
+.scale-in{opacity:0;transform:scale(.93);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.scale-in.visible{opacity:1;transform:scale(1)}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+.d4{transition-delay:.32s}.d5{transition-delay:.40s}.d6{transition-delay:.48s}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--white)}
+::-webkit-scrollbar-thumb{background:var(--orange);border-radius:2px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  .bento-1,.bento-2{grid-column:span 12}
+  .bento-3,.bento-4{grid-column:span 6}.bento-5{grid-column:span 12}
+  .bento-6,.bento-7{grid-column:span 12}
+  .pricing-grid{grid-template-columns:repeat(2,1fr)}
+  .pricing-card.popular{transform:none}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .stylists-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .hero{grid-template-columns:1fr;padding:100px 5% 60px}
+  .hero-right{display:none}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .bento-3,.bento-4,.bento-5{grid-column:span 12}
+  .ba-container{grid-template-columns:1fr}
+  .pricing-grid{grid-template-columns:1fr}
+  .pricing-card.popular{transform:none}
+  .footer-grid{grid-template-columns:1fr}
+  .floating-dock{display:none}
+  .mobile-sticky{display:flex}
+  body{padding-bottom:72px}
+  section{padding:70px 5%}
+  .stylists-section{padding:70px 5%}
+  .contact-grid{grid-template-columns:1fr}
+  .review-overall{flex-direction:column;text-align:center;padding:22px}
+  .sgstrip-row{gap:20px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     INTRO SCREEN
+══════════════════════════════════ -->
+<div id="intro">
+  <!-- Corner accents -->
+  <div class="intro-corner tl"></div>
+  <div class="intro-corner tr"></div>
+  <div class="intro-corner bl"></div>
+  <div class="intro-corner br"></div>
+  <!-- Horizontal lines -->
+  <div class="intro-lines">
+    <div class="intro-line"></div>
+    <div class="intro-line"></div>
+    <div class="intro-line"></div>
+  </div>
+
+  <!-- SVG Graphic: Elegant comb + scissors flat art (NO face/head) -->
+  <div class="intro-graphic">
+    <svg width="220" height="160" viewBox="0 0 220 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+
+      <!-- ★ Sparkles scattered -->
+      <g style="animation:sparkI 2s .3s ease-in-out infinite">
+        <path d="M18 28 L19.5 22 L21 28 L27 29.5 L21 31 L19.5 37 L18 31 L12 29.5Z" fill="#FC5912" opacity=".7"/>
+      </g>
+      <g style="animation:sparkI 2.4s .8s ease-in-out infinite">
+        <path d="M196 22 L197 18 L198 22 L202 23 L198 24 L197 28 L196 24 L192 23Z" fill="#FC5912" opacity=".5"/>
+      </g>
+      <g style="animation:sparkI 2s 1.2s ease-in-out infinite">
+        <path d="M204 120 L205 116 L206 120 L210 121 L206 122 L205 126 L204 122 L200 121Z" fill="rgba(252,89,18,.45)"/>
+      </g>
+      <g style="animation:sparkI 3s .5s ease-in-out infinite">
+        <path d="M12 110 L13 107 L14 110 L17 111 L14 112 L13 115 L12 112 L9 111Z" fill="rgba(252,89,18,.4)"/>
+      </g>
+      <style>@keyframes sparkI{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.35)}}</style>
+
+      <!-- ══ SCISSORS — large, elegant, centered-left ══ -->
+      <g filter="url(#glow)" style="transform-origin:80px 80px;animation:scisRot 3s ease-in-out infinite">
+        <!-- Handle rings -->
+        <circle cx="54" cy="56" r="18" stroke="#FC5912" stroke-width="2.5" fill="rgba(252,89,18,.08)"/>
+        <circle cx="54" cy="56" r="10" stroke="rgba(252,89,18,.5)" stroke-width="1.5" fill="rgba(252,89,18,.12)"/>
+        <circle cx="54" cy="56" r="4" fill="#FC5912" opacity=".6"/>
+
+        <circle cx="54" cy="104" r="18" stroke="rgba(252,89,18,.8)" stroke-width="2.5" fill="rgba(252,89,18,.06)"/>
+        <circle cx="54" cy="104" r="10" stroke="rgba(252,89,18,.4)" stroke-width="1.5" fill="rgba(252,89,18,.1)"/>
+        <circle cx="54" cy="104" r="4" fill="rgba(252,89,18,.7)"/>
+
+        <!-- Screw / pivot -->
+        <circle cx="80" cy="80" r="5" fill="#FC5912" opacity=".9"/>
+        <circle cx="80" cy="80" r="2.5" fill="white" opacity=".4"/>
+
+        <!-- Blade 1 (upper) -->
+        <path d="M66 62 L80 80 L148 38" stroke="#FC5912" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <!-- Blade 2 (lower) -->
+        <path d="M66 98 L80 80 L148 122" stroke="rgba(252,89,18,.7)" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+        <!-- Blade edge shimmer -->
+        <path d="M90 75 L130 52" stroke="rgba(255,255,255,.2)" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M90 85 L130 108" stroke="rgba(255,255,255,.15)" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+      <style>@keyframes scisRot{0%,100%{transform:rotate(0deg)}35%{transform:rotate(-6deg)}70%{transform:rotate(4deg)}}</style>
+
+      <!-- ══ COMB — right side, elegant flat ══ -->
+      <g style="transform-origin:175px 80px;animation:combSlide 3.5s ease-in-out infinite">
+        <!-- Spine -->
+        <rect x="158" y="38" width="34" height="12" rx="6" fill="rgba(252,89,18,.55)" stroke="rgba(252,89,18,.3)" stroke-width="1"/>
+        <!-- Teeth -->
+        <rect x="162" y="50" width="4" height="22" rx="2" fill="rgba(252,89,18,.5)"/>
+        <rect x="169" y="50" width="4" height="26" rx="2" fill="rgba(252,89,18,.5)"/>
+        <rect x="176" y="50" width="4" height="24" rx="2" fill="rgba(252,89,18,.5)"/>
+        <rect x="183" y="50" width="4" height="20" rx="2" fill="rgba(252,89,18,.45)"/>
+        <!-- Fine teeth section -->
+        <rect x="163" y="76" width="2" height="14" rx="1" fill="rgba(252,89,18,.35)"/>
+        <rect x="167" y="76" width="2" height="16" rx="1" fill="rgba(252,89,18,.35)"/>
+        <rect x="171" y="76" width="2" height="15" rx="1" fill="rgba(252,89,18,.35)"/>
+        <rect x="175" y="76" width="2" height="14" rx="1" fill="rgba(252,89,18,.3)"/>
+        <rect x="179" y="76" width="2" height="13" rx="1" fill="rgba(252,89,18,.3)"/>
+        <rect x="183" y="76" width="2" height="12" rx="1" fill="rgba(252,89,18,.25)"/>
+      </g>
+      <style>@keyframes combSlide{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}</style>
+
+      <!-- ══ Wavy hair strands at bottom ══ -->
+      <g opacity=".4" style="animation:hairWave2 3s ease-in-out infinite">
+        <path d="M30 145 Q50 135 70 145 Q90 155 110 145 Q130 135 150 145 Q170 155 190 145" stroke="#FC5912" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M40 152 Q60 142 80 152 Q100 162 120 152 Q140 142 160 152 Q175 160 185 152" stroke="rgba(252,89,18,.6)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      </g>
+      <style>@keyframes hairWave2{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}</style>
+
+      <!-- ══ Stars rating line ══ -->
+      <text x="110" y="16" fill="rgba(252,89,18,.55)" font-size="14" letter-spacing="5" text-anchor="middle" font-family="serif">★ ★ ★ ★ ★</text>
+    </svg>
+  </div>
+
+  <div class="intro-logo">Rich <span>Class</span></div>
+  <div class="intro-tagline">Family Salon</div>
+  <div class="intro-divider"></div>
+  <div class="intro-sub">Sinhgad Road · Nanded City · Pune</div>
+  <div class="intro-bar"><div class="intro-bar-fill"></div></div>
+</div>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="logo">
+    <div class="logo-icon">RC</div>
+    <div class="logo-text">Rich Class<span>Family Salon</span></div>
+  </a>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#treatments">Treatments</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+    <a href="tel:+919960641834" class="nav-cta">Book Now</a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <button class="close-btn" id="closeNav">✕</button>
+  <a href="#services" onclick="closeMob()">Services</a>
+  <a href="#treatments" onclick="closeMob()">Treatments</a>
+  <a href="#pricing" onclick="closeMob()">Pricing</a>
+  <a href="#reviews" onclick="closeMob()">Reviews</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+  <a href="tel:+919960641834" style="color:var(--orange)">📞 099606 41834</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-orb o1"></div>
+  <div class="hero-bg-orb o2"></div>
+  <!-- Floating salon tool icons -->
+  <div class="hero-floating-icons">
+    <div class="fi"><svg width="28" height="28" viewBox="0 0 28 28"><path d="M14 2 L16 10 L14 14 L12 10Z" fill="rgba(252,89,18,.3)" rx="2"/><rect x="12" y="14" width="4" height="12" rx="2" fill="rgba(252,89,18,.2)"/></svg></div>
+    <div class="fi"><svg width="32" height="32" viewBox="0 0 32 32"><path d="M8 16 Q16 8 24 16" stroke="rgba(252,89,18,.4)" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M8 20 Q16 12 24 20" stroke="rgba(252,89,18,.25)" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+    <div class="fi"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke="rgba(252,89,18,.35)" stroke-width="1.5" fill="none"/><circle cx="12" cy="12" r="3" fill="rgba(252,89,18,.3)"/></svg></div>
+    <div class="fi"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M10 20 L15 5 L20 20" stroke="rgba(252,89,18,.35)" stroke-width="2" fill="none" stroke-linecap="round"/><line x1="11" y1="14" x2="19" y2="14" stroke="rgba(252,89,18,.3)" stroke-width="2"/></svg></div>
+    <div class="fi"><svg width="26" height="26" viewBox="0 0 26 26"><rect x="4" y="4" width="18" height="18" rx="4" stroke="rgba(252,89,18,.3)" stroke-width="1.5" fill="none"/><path d="M8 13 L11 16 L18 9" stroke="rgba(252,89,18,.4)" stroke-width="2" stroke-linecap="round" fill="none"/></svg></div>
+  </div>
+  <div>
+    <div class="hero-badge fade-up">Nanded City's Finest Salon</div>
+    <h1 class="fade-up d1">The Science of <em>Stunning</em> Hair.</h1>
+    <p class="hero-sub fade-up d2">Premium Nanoplastia & Hair Botox treatments on Sinhgad Road — where advanced hair science meets everyday affordability.</p>
+    <div class="hero-actions fade-up d3">
+      <a href="tel:+919960641834" class="btn-primary"><span>Book Your Transformation</span><span class="arr">→</span></a>
+      <a href="#services" class="btn-secondary">View Services ↓</a>
+    </div>
+    <div class="hero-stats fade-up d4">
+      <div><div class="stat-num">4.9★</div><div class="stat-label">Google Rating</div></div>
+      <div><div class="stat-num">302+</div><div class="stat-label">Happy Clients</div></div>
+      <div><div class="stat-num">25%</div><div class="stat-label">Current Offer</div></div>
+    </div>
+  </div>
+  <div class="hero-right scale-in d2">
+    <div class="hero-visual">
+      <!-- Animated SVG salon scene -->
+      <div class="hero-svg-scene">
+        <svg viewBox="0 0 320 420" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+          <!-- Background glow -->
+          <defs>
+            <radialGradient id="glow1" cx="50%" cy="40%" r="50%">
+              <stop offset="0%" stop-color="#FC5912" stop-opacity="0.15"/>
+              <stop offset="100%" stop-color="#130A05" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="glow2" cx="50%" cy="70%" r="40%">
+              <stop offset="0%" stop-color="#FC5912" stop-opacity="0.08"/>
+              <stop offset="100%" stop-color="transparent" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="320" height="420" fill="url(#glow1)"/>
+          <rect width="320" height="420" fill="url(#glow2)"/>
+
+          <!-- Mirror frame -->
+          <rect x="80" y="30" width="160" height="200" rx="80" fill="none" stroke="rgba(252,89,18,0.25)" stroke-width="2"/>
+          <rect x="90" y="40" width="140" height="180" rx="70" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+          <!-- Mirror shine -->
+          <path d="M100 60 Q130 50 140 80" stroke="rgba(255,255,255,0.12)" stroke-width="3" stroke-linecap="round" fill="none" style="animation:mirrorShine 3s ease-in-out infinite"/>
+          <style>@keyframes mirrorShine{0%,100%{opacity:.12}50%{opacity:.3}}</style>
+
+          <!-- Silhouette head in mirror -->
+          <ellipse cx="160" cy="130" rx="38" ry="45" fill="rgba(252,89,18,0.1)"/>
+          <ellipse cx="160" cy="110" rx="26" ry="28" fill="rgba(252,89,18,0.18)"/>
+          <!-- Hair strands — animated -->
+          <g style="animation:hairWave 3s ease-in-out infinite">
+            <path d="M134 100 Q128 80 136 68 Q144 55 155 60" stroke="rgba(252,89,18,0.5)" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <path d="M186 100 Q192 80 184 68 Q176 55 165 60" stroke="rgba(252,89,18,0.5)" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <path d="M148 96 Q140 72 148 58" stroke="rgba(252,89,18,0.35)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <path d="M172 96 Q180 72 172 58" stroke="rgba(252,89,18,0.35)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          </g>
+          <style>@keyframes hairWave{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}</style>
+
+          <!-- Scissors — animated -->
+          <g style="transform-origin:160px 260px;animation:scissorSnip 2.5s ease-in-out infinite">
+            <!-- Blade 1 -->
+            <path d="M160 260 L185 232 Q188 228 185 224 Q181 220 178 224 L155 252" stroke="#FC5912" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.8"/>
+            <circle cx="153" cy="255" r="7" stroke="#FC5912" stroke-width="2.5" fill="none" opacity="0.8"/>
+            <circle cx="153" cy="255" r="3" fill="#FC5912" opacity="0.5"/>
+            <!-- Blade 2 -->
+            <path d="M160 260 L185 288 Q188 292 185 296 Q181 300 178 296 L155 268" stroke="rgba(252,89,18,0.6)" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <circle cx="153" cy="265" r="7" stroke="rgba(252,89,18,0.6)" stroke-width="2.5" fill="none"/>
+            <circle cx="153" cy="265" r="3" fill="rgba(252,89,18,0.4)"/>
+          </g>
+          <style>@keyframes scissorSnip{0%,100%{transform:rotate(0deg)}30%{transform:rotate(-8deg)}60%{transform:rotate(5deg)}}</style>
+
+          <!-- Comb -->
+          <g opacity="0.5" style="animation:combMove 4s ease-in-out infinite">
+            <rect x="88" y="200" width="44" height="8" rx="4" fill="rgba(252,89,18,0.4)"/>
+            <rect x="92" y="208" width="3" height="10" rx="1.5" fill="rgba(252,89,18,0.4)"/>
+            <rect x="98" y="208" width="3" height="10" rx="1.5" fill="rgba(252,89,18,0.4)"/>
+            <rect x="104" y="208" width="3" height="10" rx="1.5" fill="rgba(252,89,18,0.4)"/>
+            <rect x="110" y="208" width="3" height="10" rx="1.5" fill="rgba(252,89,18,0.4)"/>
+            <rect x="116" y="208" width="3" height="10" rx="1.5" fill="rgba(252,89,18,0.4)"/>
+            <rect x="122" y="208" width="3" height="10" rx="1.5" fill="rgba(252,89,18,0.4)"/>
+            <rect x="128" y="208" width="3" height="8" rx="1.5" fill="rgba(252,89,18,0.4)"/>
+          </g>
+          <style>@keyframes combMove{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}</style>
+
+          <!-- Sparkles -->
+          <g style="animation:sparkle1 2s ease-in-out infinite">
+            <path d="M220 80 L222 74 L224 80 L230 82 L224 84 L222 90 L220 84 L214 82Z" fill="#FC5912" opacity="0.6"/>
+          </g>
+          <g style="animation:sparkle2 2.5s .5s ease-in-out infinite">
+            <path d="M90 160 L91.5 156 L93 160 L97 161.5 L93 163 L91.5 167 L90 163 L86 161.5Z" fill="#FC5912" opacity="0.4"/>
+          </g>
+          <g style="animation:sparkle1 3s 1s ease-in-out infinite">
+            <path d="M240 180 L241 177 L242 180 L245 181 L242 182 L241 185 L240 182 L237 181Z" fill="#FC5912" opacity="0.35"/>
+          </g>
+          <style>
+            @keyframes sparkle1{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.3)}}
+            @keyframes sparkle2{0%,100%{opacity:.4;transform:scale(1) rotate(0)}50%{opacity:.8;transform:scale(1.2) rotate(15deg)}}
+          </style>
+
+          <!-- Stars of satisfaction -->
+          <text x="100" y="375" fill="rgba(252,89,18,0.7)" font-size="13" letter-spacing="3" font-family="serif" text-anchor="middle">★ ★ ★ ★ ★</text>
+          <text x="160" y="395" fill="rgba(255,255,255,0.2)" font-size="10" letter-spacing="2" font-family="sans-serif" text-anchor="middle">4.9 RATING</text>
+        </svg>
+      </div>
+      <div class="hero-tag">
+        <div class="hero-tag-icon">💎</div>
+        <div class="hero-tag-text">
+          <strong>Nanoplastia Treatment</strong>
+          <span>Advanced Hair Science · Nanded City</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-float-badge">25%<br><small>OFF TODAY</small></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item"><span class="dot"></span><strong>4.9 Stars</strong>&nbsp;on Google</div>
+    <div class="marquee-item"><span class="dot"></span><strong>302+</strong>&nbsp;Happy Families</div>
+    <div class="marquee-item"><span class="dot"></span>Open&nbsp;<strong>7 Days</strong></div>
+    <div class="marquee-item"><span class="dot"></span><strong>Nanoplastia</strong>&nbsp;Specialists</div>
+    <div class="marquee-item"><span class="dot"></span><strong>Hair Botox</strong>&nbsp;Experts</div>
+    <div class="marquee-item"><span class="dot"></span>25% OFF&nbsp;<strong>All Treatments</strong></div>
+    <div class="marquee-item"><span class="dot"></span>Sinhgad Road,&nbsp;<strong>Nanded</strong></div>
+    <div class="marquee-item"><span class="dot"></span><strong>Home Service</strong>&nbsp;Available</div>
+    <div class="marquee-item"><span class="dot"></span><strong>4.9 Stars</strong>&nbsp;on Google</div>
+    <div class="marquee-item"><span class="dot"></span><strong>302+</strong>&nbsp;Happy Families</div>
+    <div class="marquee-item"><span class="dot"></span>Open&nbsp;<strong>7 Days</strong></div>
+    <div class="marquee-item"><span class="dot"></span><strong>Nanoplastia</strong>&nbsp;Specialists</div>
+    <div class="marquee-item"><span class="dot"></span><strong>Hair Botox</strong>&nbsp;Experts</div>
+    <div class="marquee-item"><span class="dot"></span>25% OFF&nbsp;<strong>All Treatments</strong></div>
+    <div class="marquee-item"><span class="dot"></span>Sinhgad Road,&nbsp;<strong>Nanded</strong></div>
+    <div class="marquee-item"><span class="dot"></span><strong>Home Service</strong>&nbsp;Available</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" style="background:var(--white)">
+  <div class="services-head">
+    <div>
+      <div class="section-tag fade-up">What We Offer</div>
+      <h2 class="section-title fade-up d1">Crafted for <span>Every Need</span></h2>
+    </div>
+    <p class="section-sub fade-up d2">From advanced chemical treatments to express grooming — premium results every time.</p>
+  </div>
+  <div class="bento-grid" id="treatments">
+    <div class="bento-card bento-1 featured fade-left">
+      <div class="service-icon">🧬</div>
+      <div class="service-name">Advanced Hair Science</div>
+      <p class="service-desc">Our signature treatments — Nanoplastia and Hair Botox — deliver silky, frizz-free hair lasting 4–6 months. Performed by certified specialists Nitin and Vishal.</p>
+      <div style="margin-top:18px">
+        <div class="price-item"><span>Nanoplastia Treatment</span><span class="price">On Consultation</span></div>
+        <div class="price-item"><span>Hair Botox</span><span class="price">On Consultation</span></div>
+        <div class="price-item"><span>Highlights</span><span class="price">On Consultation</span></div>
+      </div>
+      <div class="service-tag">★ Most Popular</div>
+    </div>
+    <div class="bento-card bento-2 fade-right d1">
+      <div class="service-icon">💈</div>
+      <div class="service-name">Men's Expert Grooming</div>
+      <p class="service-desc">Precision cuts, shaving, and full packages tailored for the modern man. Festival packages from ₹599.</p>
+      <div class="service-tag">See Pricing →</div>
+    </div>
+    <div class="bento-card bento-3 fade-up">
+      <div class="service-icon">🎨</div>
+      <div class="service-name">Hair Color & Highlights</div>
+      <p class="service-desc">Global color, balayage, streaks — precision coloring that enhances your natural beauty.</p>
+    </div>
+    <div class="bento-card bento-4 fade-up d1">
+      <div class="service-icon">💆</div>
+      <div class="service-name">Smoothening & Keratin</div>
+      <p class="service-desc">Hair Smoothening, Strengthening, and Rebonding for lasting, manageable results.</p>
+    </div>
+    <div class="bento-card bento-5 fade-up d2">
+      <div class="service-icon">🌿</div>
+      <div class="service-name">Hair Spa & Massage</div>
+      <p class="service-desc">Deep conditioning spa and relaxing oil massages for scalp health and stress relief.</p>
+    </div>
+    <div class="bento-card bento-6 fade-up">
+      <div class="service-icon">✨</div>
+      <div class="service-name">Skin & Face Treatments</div>
+      <p class="service-desc">Clean Up, D-Tan, Bleach, Face Massage, and Facial — complete skin renewal.</p>
+    </div>
+    <div class="bento-card bento-7 fade-up d1">
+      <div class="service-icon">🏠</div>
+      <div class="service-name">Home Service Available</div>
+      <p class="service-desc">Can't come to us? We come to you. Book home service for select treatments across Nanded City.</p>
+      <div class="service-tag">Call to Book →</div>
+    </div>
+  </div>
+</section>
+
+<!-- SALON GRAPHIC STRIP -->
+<div class="salon-graphic-strip">
+  <div class="sgstrip-title">Our Craft · Our Toolkit · Our Art</div>
+  <div class="sgstrip-row" id="sgRow">
+    <div class="sg-item">
+      <div class="sg-circle">
+        <svg width="40" height="40" viewBox="0 0 40 40"><path d="M20 20 L30 8 Q32 6 30 4 Q28 2 26 4 L16 16" stroke="#FC5912" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M20 20 L30 32 Q32 34 30 36 Q28 38 26 36 L16 24" stroke="rgba(252,89,18,.6)" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="14" cy="18" r="5" stroke="#FC5912" stroke-width="2" fill="none"/><circle cx="14" cy="22" r="5" stroke="rgba(252,89,18,.6)" stroke-width="2" fill="none"/></svg>
+      </div>
+      <div class="sg-label">Scissors</div>
+    </div>
+    <div class="sg-item">
+      <div class="sg-circle">
+        <svg width="40" height="40" viewBox="0 0 40 40"><rect x="10" y="16" width="20" height="5" rx="2.5" fill="rgba(252,89,18,.5)"/><rect x="13" y="21" width="3" height="7" rx="1.5" fill="rgba(252,89,18,.45)"/><rect x="18" y="21" width="3" height="7" rx="1.5" fill="rgba(252,89,18,.45)"/><rect x="23" y="21" width="3" height="7" rx="1.5" fill="rgba(252,89,18,.45)"/><rect x="17" y="10" width="6" height="6" rx="3" fill="#FC5912" opacity=".6"/></svg>
+      </div>
+      <div class="sg-label">Comb</div>
+    </div>
+    <div class="sg-item">
+      <div class="sg-circle">
+        <svg width="40" height="40" viewBox="0 0 40 40"><rect x="17" y="5" width="6" height="20" rx="3" fill="rgba(252,89,18,.5)"/><ellipse cx="20" cy="28" rx="7" ry="8" fill="rgba(252,89,18,.35)"/><path d="M14 24 Q20 32 26 24" stroke="#FC5912" stroke-width="1.5" fill="none" opacity=".7"/></svg>
+      </div>
+      <div class="sg-label">Brush</div>
+    </div>
+    <div class="sg-item">
+      <div class="sg-circle">
+        <svg width="40" height="40" viewBox="0 0 40 40"><ellipse cx="20" cy="20" rx="10" ry="12" fill="none" stroke="rgba(252,89,18,.5)" stroke-width="2"/><path d="M14 14 Q20 8 26 14" stroke="#FC5912" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M16 18 Q20 14 24 18" stroke="rgba(252,89,18,.6)" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M15 22 Q20 18 25 22" stroke="rgba(252,89,18,.4)" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>
+      </div>
+      <div class="sg-label">Hair Waves</div>
+    </div>
+    <div class="sg-item">
+      <div class="sg-circle">
+        <svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="10" fill="none" stroke="rgba(252,89,18,.4)" stroke-width="2"/><path d="M20 10 L22 18 L20 22 L18 18Z" fill="#FC5912" opacity=".7"/><circle cx="20" cy="24" r="2" fill="rgba(252,89,18,.5)"/></svg>
+      </div>
+      <div class="sg-label">Treatment</div>
+    </div>
+    <div class="sg-item">
+      <div class="sg-circle">
+        <svg width="40" height="40" viewBox="0 0 40 40"><path d="M12 30 Q14 20 20 15 Q26 20 28 30" stroke="rgba(252,89,18,.5)" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M15 30 Q17 22 20 18 Q23 22 25 30" stroke="#FC5912" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/><ellipse cx="20" cy="13" rx="5" ry="6" fill="rgba(252,89,18,.25)"/></svg>
+      </div>
+      <div class="sg-label">Styling</div>
+    </div>
+    <div class="sg-item">
+      <div class="sg-circle">
+        <svg width="40" height="40" viewBox="0 0 40 40"><path d="M20 8 L22 16 L30 16 L24 21 L26 29 L20 24 L14 29 L16 21 L10 16 L18 16Z" fill="#FC5912" opacity=".65"/></svg>
+      </div>
+      <div class="sg-label">4.9★ Rated</div>
+    </div>
+    <div class="sg-item">
+      <div class="sg-circle">
+        <svg width="40" height="40" viewBox="0 0 40 40"><rect x="8" y="12" width="24" height="18" rx="4" fill="none" stroke="rgba(252,89,18,.5)" stroke-width="2"/><path d="M14 18 L18 22 L26 14" stroke="#FC5912" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
+      </div>
+      <div class="sg-label">Certified</div>
+    </div>
+  </div>
+</div>
+
+<!-- BEFORE / AFTER -->
+<section class="ba-section">
+  <div class="ba-container">
+    <div>
+      <div class="section-tag fade-up">Real Results</div>
+      <h2 class="section-title fade-up d1">See the <span>Transformation</span></h2>
+      <p class="section-sub fade-up d2">Our Nanoplastia and Hair Botox treatments deliver visible, lasting results. Drag the slider.</p>
+      <div class="ba-feats">
+        <div class="ba-feat fade-up d2"><div class="ba-feat-ico">✦</div><div><strong>Frizz-Free & Smooth</strong><span>Treatments last 4–6 months — manageable hair every day.</span></div></div>
+        <div class="ba-feat fade-up d3"><div class="ba-feat-ico">✦</div><div><strong>Certified Specialists</strong><span>Nitin & Vishal trained in advanced hair science techniques.</span></div></div>
+        <div class="ba-feat fade-up d4"><div class="ba-feat-ico">✦</div><div><strong>Salon-Grade Products</strong><span>Premium, safe formulations for lasting health and shine.</span></div></div>
+      </div>
+    </div>
+    <div class="ba-wrap scale-in d1" id="baWrap">
+      <div class="ba-img ba-before">
+        <div class="ba-lbl before">Before</div>
+        <!-- SVG frizzy hair illustration -->
+        <svg width="160" height="180" viewBox="0 0 160 180" opacity=".5">
+          <ellipse cx="80" cy="100" rx="35" ry="45" fill="rgba(90,60,40,.3)"/>
+          <ellipse cx="80" cy="75" rx="25" ry="28" fill="rgba(90,60,40,.4)"/>
+          <path d="M55 72 Q45 52 52 40 Q58 28 65 38" stroke="rgba(90,60,40,.6)" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M105 72 Q115 52 108 40 Q102 28 95 38" stroke="rgba(90,60,40,.6)" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M62 68 Q48 48 56 32 Q60 24 68 30" stroke="rgba(90,60,40,.45)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M98 68 Q112 48 104 32 Q100 24 92 30" stroke="rgba(90,60,40,.45)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- Frizz lines -->
+          <path d="M48 65 L40 58" stroke="rgba(90,60,40,.4)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M45 78 L35 74" stroke="rgba(90,60,40,.35)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M112 65 L120 58" stroke="rgba(90,60,40,.4)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M115 78 L125 74" stroke="rgba(90,60,40,.35)" stroke-width="2" stroke-linecap="round"/>
+          <text x="80" y="165" text-anchor="middle" fill="rgba(90,60,40,.5)" font-size="11" letter-spacing="2" font-family="sans-serif" font-weight="700">UNTREATED</text>
+        </svg>
+      </div>
+      <div class="ba-img ba-after" id="baAfter">
+        <div class="ba-lbl after">After</div>
+        <!-- SVG smooth hair illustration -->
+        <svg width="160" height="180" viewBox="0 0 160 180" opacity=".8">
+          <ellipse cx="80" cy="100" rx="35" ry="45" fill="rgba(252,89,18,.15)"/>
+          <ellipse cx="80" cy="75" rx="25" ry="28" fill="rgba(252,89,18,.2)"/>
+          <path d="M55 72 Q50 55 56 42 Q62 30 72 36" stroke="#FC5912" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M105 72 Q110 55 104 42 Q98 30 88 36" stroke="#FC5912" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M63 68 Q56 52 62 38 Q66 28 74 32" stroke="rgba(252,89,18,.7)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M97 68 Q104 52 98 38 Q94 28 86 32" stroke="rgba(252,89,18,.7)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- Shine lines -->
+          <path d="M62 50 L68 44" stroke="rgba(255,255,255,.5)" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M72 40 L76 35" stroke="rgba(255,255,255,.4)" stroke-width="2" stroke-linecap="round"/>
+          <!-- Sparkles -->
+          <path d="M110 50 L112 44 L114 50 L120 52 L114 54 L112 60 L110 54 L104 52Z" fill="#FC5912" opacity=".8"/>
+          <path d="M38 80 L39 76 L40 80 L44 81 L40 82 L39 86 L38 82 L34 81Z" fill="rgba(252,89,18,.6)"/>
+          <text x="80" y="165" text-anchor="middle" fill="rgba(252,89,18,.7)" font-size="11" letter-spacing="2" font-family="sans-serif" font-weight="700">NANOPLASTIA</text>
+        </svg>
+      </div>
+      <div class="ba-handle" id="baHandle"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="pricing-section">
+  <div class="section-tag fade-up">Festival Packages</div>
+  <h2 class="section-title fade-up d1">Men's Grooming <span>Packages</span></h2>
+  <p class="section-sub fade-up d2">Incredible value bundles — haircut, shaving, and treatments at one great price.</p>
+  <div class="pricing-grid">
+    <div class="pricing-card fade-up">
+      <div class="pc-top"><div class="pc-title">Express Groom</div><div class="pc-services">Haircut + Shaving + Hair Spa</div></div>
+      <div class="pc-price"><span class="pc-currency">₹</span><span class="pc-amount">599</span></div>
+      <div class="pc-note">Best for quick refresh</div>
+      <div class="pc-footer"><button class="btn-bk" onclick="location='tel:+919960641834'">Book Now</button></div>
+    </div>
+    <div class="pricing-card fade-up d1">
+      <div class="pc-top"><div class="pc-title">Clean & Sharp</div><div class="pc-services">Haircut + Shaving + Face Clean Up</div></div>
+      <div class="pc-price"><span class="pc-currency">₹</span><span class="pc-amount">699</span></div>
+      <div class="pc-note">Perfect for everyday look</div>
+      <div class="pc-footer"><button class="btn-bk" onclick="location='tel:+919960641834'">Book Now</button></div>
+    </div>
+    <div class="pricing-card popular fade-up d2">
+      <div class="pc-top"><div class="popular-pill">Most Popular</div><div class="pc-title">Full Premium</div><div class="pc-services">Haircut + Shaving + Head Massage + Face Clean Up</div></div>
+      <div class="pc-price"><span class="pc-currency">₹</span><span class="pc-amount">799</span></div>
+      <div class="pc-note">Our bestselling package</div>
+      <div class="pc-footer"><button class="btn-bk" onclick="location='tel:+919960641834'">Book Now</button></div>
+    </div>
+    <div class="pricing-card fade-up d3">
+      <div class="pc-top"><div class="pc-title">Glow Up</div><div class="pc-services">Haircut + Shaving + D Tan + Clean Up</div></div>
+      <div class="pc-price"><span class="pc-currency">₹</span><span class="pc-amount">1099</span></div>
+      <div class="pc-note">Skin brightening included</div>
+      <div class="pc-footer"><button class="btn-bk" onclick="location='tel:+919960641834'">Book Now</button></div>
+    </div>
+    <div class="pricing-card fade-up d4">
+      <div class="pc-top"><div class="pc-title">Color & Glow</div><div class="pc-services">Haircut + Shaving + Hair Color + D Tan + Face Massage</div></div>
+      <div class="pc-price"><span class="pc-currency">₹</span><span class="pc-amount">1299</span></div>
+      <div class="pc-note">Total transformation</div>
+      <div class="pc-footer"><button class="btn-bk" onclick="location='tel:+919960641834'">Book Now</button></div>
+    </div>
+    <div class="pricing-card fade-up d5">
+      <div class="pc-top"><div class="pc-title">Ultimate</div><div class="pc-services">Haircut + Shaving + Hair Color + D Tan + Facial</div></div>
+      <div class="pc-price"><span class="pc-currency">₹</span><span class="pc-amount">1899</span></div>
+      <div class="pc-note">The full VIP experience</div>
+      <div class="pc-footer"><button class="btn-bk" onclick="location='tel:+919960641834'">Book Now</button></div>
+    </div>
+  </div>
+  <p class="pricing-footnote fade-up">✦ All packages include <strong>25% off</strong> · Yearly packages available · Women's treatments on consultation</p>
+</section>
+
+<!-- STYLISTS — Completely rebuilt with SVG illustrations -->
+<section class="stylists-section">
+  <div style="text-align:center;margin-bottom:52px">
+    <div class="section-tag fade-up" style="justify-content:center">Meet the Team</div>
+    <h2 class="section-title fade-up d1" style="text-align:center">The Artists <span>Behind the Magic</span></h2>
+    <p class="section-sub fade-up d2" style="margin:0 auto;text-align:center">Recommended by name in over 50 reviews — our stylists are why clients keep coming back.</p>
+  </div>
+  <div class="stylists-grid">
+
+    <!-- NITIN card -->
+    <div class="stylist-card fade-left">
+      <div class="stylist-panel">
+        <svg viewBox="0 0 520 280" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <radialGradient id="nitinBg" cx="35%" cy="50%" r="60%">
+              <stop offset="0%" stop-color="#3a1a08"/>
+              <stop offset="100%" stop-color="#130A05"/>
+            </radialGradient>
+            <radialGradient id="nitinGlow" cx="35%" cy="50%" r="45%">
+              <stop offset="0%" stop-color="#FC5912" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#FC5912" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="520" height="280" fill="url(#nitinBg)"/>
+          <rect width="520" height="280" fill="url(#nitinGlow)"/>
+
+          <!-- Decorative circles -->
+          <circle cx="380" cy="140" r="90" fill="none" stroke="rgba(252,89,18,.08)" stroke-width="1.5"/>
+          <circle cx="380" cy="140" r="60" fill="none" stroke="rgba(252,89,18,.06)" stroke-width="1"/>
+          <circle cx="60" cy="30" r="40" fill="rgba(252,89,18,.04)"/>
+
+          <!-- PERSON SILHOUETTE – Nitin (barber pose) -->
+          <!-- Body -->
+          <ellipse cx="170" cy="240" rx="55" ry="15" fill="rgba(0,0,0,.3)"/>
+          <!-- Torso -->
+          <path d="M140 175 Q130 200 128 240 L212 240 Q210 200 200 175 Q185 165 170 165 Q155 165 140 175Z" fill="#2a1008"/>
+          <!-- Shirt highlight -->
+          <path d="M150 175 Q145 195 144 220" stroke="rgba(252,89,18,.15)" stroke-width="1.5" fill="none"/>
+          <!-- Arms -->
+          <path d="M128 185 Q115 195 108 215 Q106 220 112 222 Q118 224 120 218 Q125 205 135 198Z" fill="#3a1a08"/>
+          <path d="M212 185 Q225 195 232 215 Q234 220 228 222 Q222 224 220 218 Q215 205 205 198Z" fill="#3a1a08"/>
+          <!-- Head -->
+          <ellipse cx="170" cy="145" rx="32" ry="35" fill="#4a2010"/>
+          <!-- Face shading -->
+          <ellipse cx="170" cy="148" rx="24" ry="26" fill="#5a2c14"/>
+          <!-- Hair -->
+          <path d="M138 138 Q140 110 155 104 Q170 98 185 104 Q200 110 202 138" fill="#2a0e04"/>
+          <path d="M140 130 Q138 108 148 98 Q158 88 170 90 Q182 88 192 98 Q202 108 200 130" fill="#1a0804"/>
+          <!-- Eyes -->
+          <ellipse cx="160" cy="142" rx="5" ry="4" fill="rgba(255,255,255,.9)"/>
+          <ellipse cx="180" cy="142" rx="5" ry="4" fill="rgba(255,255,255,.9)"/>
+          <ellipse cx="161" cy="143" rx="3" ry="3" fill="#130A05"/>
+          <ellipse cx="181" cy="143" rx="3" ry="3" fill="#130A05"/>
+          <!-- Smile -->
+          <path d="M160 155 Q170 162 180 155" stroke="rgba(255,255,255,.5)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <!-- Beard -->
+          <path d="M148 155 Q155 168 170 170 Q185 168 192 155 Q185 162 170 164 Q155 162 148 155Z" fill="#2a0e04" opacity=".8"/>
+
+          <!-- SCISSORS in hand (animated) -->
+          <g style="transform-origin:108px 215px;animation:scissorAnim 2s ease-in-out infinite">
+            <path d="M108 215 L124 196 Q126 194 124 191 Q122 189 120 191 L106 208" stroke="#FC5912" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <path d="M108 215 L124 234 Q126 236 124 239 Q122 241 120 239 L106 222" stroke="rgba(252,89,18,.65)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <circle cx="104" cy="211" r="5" stroke="#FC5912" stroke-width="2" fill="none"/>
+            <circle cx="104" cy="219" r="5" stroke="rgba(252,89,18,.65)" stroke-width="2" fill="none"/>
+          </g>
+          <style>@keyframes scissorAnim{0%,100%{transform:rotate(0deg)}40%{transform:rotate(-10deg)}70%{transform:rotate(6deg)}}</style>
+
+          <!-- Hair being cut — falling strands -->
+          <g style="animation:strandFall 2.5s ease-in-out infinite">
+            <path d="M118 200 Q122 210 118 220" stroke="rgba(252,89,18,.4)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M122 205 Q126 212 122 222" stroke="rgba(252,89,18,.3)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          </g>
+          <style>@keyframes strandFall{0%{opacity:0;transform:translateY(-5px)}30%{opacity:.6}100%{opacity:0;transform:translateY(15px)}}</style>
+
+          <!-- Name watermark background -->
+          <text x="370" y="90" fill="rgba(252,89,18,.06)" font-size="80" font-family="Georgia,serif" font-weight="900" text-anchor="middle">N</text>
+
+          <!-- Sparkles -->
+          <g style="animation:sp1 2s ease-in-out infinite">
+            <path d="M320 60 L322 54 L324 60 L330 62 L324 64 L322 70 L320 64 L314 62Z" fill="#FC5912" opacity=".55"/>
+          </g>
+          <g style="animation:sp1 2.8s .5s ease-in-out infinite">
+            <path d="M430 180 L431.5 176 L433 180 L437 181.5 L433 183 L431.5 187 L430 183 L426 181.5Z" fill="#FC5912" opacity=".4"/>
+          </g>
+          <style>@keyframes sp1{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.3)}}</style>
+
+          <!-- Stars -->
+          <text x="370" y="235" fill="rgba(252,89,18,.5)" font-size="18" letter-spacing="4" text-anchor="middle">★ ★ ★ ★ ★</text>
+          <text x="370" y="255" fill="rgba(255,255,255,.18)" font-size="10" letter-spacing="3" font-family="sans-serif" text-anchor="middle" font-weight="600">SPECIALIST</text>
+        </svg>
+        <div class="stylist-panel-badge">Certified Specialist</div>
+      </div>
+      <div class="stylist-body">
+        <div class="stylist-name">Nitin</div>
+        <div class="stylist-role">Senior Hair Specialist</div>
+        <div class="stylist-quote">"The botox treatment done by Nitin — I am absolutely in love with the results. My hair feels healthier, shinier and so much smoother." — Vishal K.</div>
+        <div class="stylist-tags">
+          <span class="s-tag">Hair Botox</span>
+          <span class="s-tag">Treatments</span>
+          <span class="s-tag">Coloring</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- VISHAL card -->
+    <div class="stylist-card fade-right d1">
+      <div class="stylist-panel">
+        <svg viewBox="0 0 520 280" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <radialGradient id="vishalBg" cx="65%" cy="50%" r="60%">
+              <stop offset="0%" stop-color="#3a1a08"/>
+              <stop offset="100%" stop-color="#130A05"/>
+            </radialGradient>
+            <radialGradient id="vishalGlow" cx="65%" cy="50%" r="45%">
+              <stop offset="0%" stop-color="#FC5912" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#FC5912" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="520" height="280" fill="url(#vishalBg)"/>
+          <rect width="520" height="280" fill="url(#vishalGlow)"/>
+
+          <!-- Decorative circles -->
+          <circle cx="140" cy="140" r="90" fill="none" stroke="rgba(252,89,18,.08)" stroke-width="1.5"/>
+          <circle cx="140" cy="140" r="60" fill="none" stroke="rgba(252,89,18,.06)" stroke-width="1"/>
+          <circle cx="460" cy="30" r="40" fill="rgba(252,89,18,.04)"/>
+
+          <!-- PERSON SILHOUETTE – Vishal (styling pose - holding comb) -->
+          <ellipse cx="350" cy="240" rx="55" ry="15" fill="rgba(0,0,0,.3)"/>
+          <path d="M320 175 Q310 200 308 240 L392 240 Q390 200 380 175 Q365 165 350 165 Q335 165 320 175Z" fill="#2a1008"/>
+          <path d="M308 185 Q295 195 288 215 Q286 220 292 222 Q298 224 300 218 Q305 205 315 198Z" fill="#3a1a08"/>
+          <path d="M392 185 Q405 195 412 215 Q414 220 408 222 Q402 224 400 218 Q395 205 385 198Z" fill="#3a1a08"/>
+          <ellipse cx="350" cy="145" rx="32" ry="35" fill="#4a2010"/>
+          <ellipse cx="350" cy="148" rx="24" ry="26" fill="#5a2c14"/>
+          <!-- Hair – shorter style -->
+          <path d="M320 132 Q322 105 340 100 Q350 97 360 100 Q378 105 380 132" fill="#1a0804"/>
+          <!-- Eyes -->
+          <ellipse cx="340" cy="142" rx="5" ry="4" fill="rgba(255,255,255,.9)"/>
+          <ellipse cx="360" cy="142" rx="5" ry="4" fill="rgba(255,255,255,.9)"/>
+          <ellipse cx="341" cy="143" rx="3" ry="3" fill="#130A05"/>
+          <ellipse cx="361" cy="143" rx="3" ry="3" fill="#130A05"/>
+          <path d="M340 155 Q350 162 360 155" stroke="rgba(255,255,255,.5)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <!-- Lighter beard -->
+          <path d="M332 155 Q338 165 350 167 Q362 165 368 155 Q362 162 350 163 Q338 162 332 155Z" fill="#2a0e04" opacity=".6"/>
+
+          <!-- COMB in hand (animated) -->
+          <g style="transform-origin:412px 210px;animation:combAnim 3s ease-in-out infinite">
+            <rect x="402" y="195" width="28" height="7" rx="3.5" fill="rgba(252,89,18,.6)"/>
+            <rect x="405" y="202" width="2.5" height="8" rx="1.2" fill="rgba(252,89,18,.55)"/>
+            <rect x="410" y="202" width="2.5" height="8" rx="1.2" fill="rgba(252,89,18,.55)"/>
+            <rect x="415" y="202" width="2.5" height="8" rx="1.2" fill="rgba(252,89,18,.55)"/>
+            <rect x="420" y="202" width="2.5" height="8" rx="1.2" fill="rgba(252,89,18,.55)"/>
+            <rect x="425" y="202" width="2.5" height="6" rx="1.2" fill="rgba(252,89,18,.55)"/>
+          </g>
+          <style>@keyframes combAnim{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(-6px) rotate(-5deg)}}</style>
+
+          <!-- Name watermark -->
+          <text x="150" y="90" fill="rgba(252,89,18,.06)" font-size="80" font-family="Georgia,serif" font-weight="900" text-anchor="middle">V</text>
+
+          <!-- Sparkles -->
+          <g style="animation:sp1 2.3s .3s ease-in-out infinite">
+            <path d="M200 60 L202 54 L204 60 L210 62 L204 64 L202 70 L200 64 L194 62Z" fill="#FC5912" opacity=".5"/>
+          </g>
+          <g style="animation:sp1 3s 1s ease-in-out infinite">
+            <path d="M90 190 L91 187 L92 190 L95 191 L92 192 L91 195 L90 192 L87 191Z" fill="#FC5912" opacity=".4"/>
+          </g>
+
+          <!-- Stars -->
+          <text x="150" y="235" fill="rgba(252,89,18,.5)" font-size="18" letter-spacing="4" text-anchor="middle">★ ★ ★ ★ ★</text>
+          <text x="150" y="255" fill="rgba(255,255,255,.18)" font-size="10" letter-spacing="3" font-family="sans-serif" text-anchor="middle" font-weight="600">EXPERT</text>
+        </svg>
+        <div class="stylist-panel-badge">Expert Stylist</div>
+      </div>
+      <div class="stylist-body">
+        <div class="stylist-name">Vishal</div>
+        <div class="stylist-role">Advanced Treatment Expert</div>
+        <div class="stylist-quote">"Vishal was extremely patient, hardworking and highly professional. His skills and service were absolutely to the mark." — Pappu B.</div>
+        <div class="stylist-tags">
+          <span class="s-tag">Nanoplastia</span>
+          <span class="s-tag">Highlights</span>
+          <span class="s-tag">Styling</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="reviews">
+  <div class="section-tag fade-up">Client Stories</div>
+  <h2 class="section-title fade-up d1">What Our <span>Clients Say</span></h2>
+  <div style="margin-top:44px" class="fade-up d2">
+    <div class="review-overall">
+      <div class="overall-score">4.9</div>
+      <div>
+        <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p class="ov-sub">Exceptional rating across 302 verified reviews</p>
+        <p class="ov-count">Verified on Google Business · Updated regularly</p>
+        <p class="ov-badge">✦ Top-rated family salon on Sinhgad Road</p>
+      </div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card fade-up"><div class="rv-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="rv-txt">"I recently did the botox hair treatment done by Nitin and I am absolutely in love with the results. My hair feels healthier, shinier and so much smoother. Staff was professional and wonderful!"</p><div class="rv-author"><div class="rv-avatar">V</div><div class="rv-info"><strong>Vishal Kumar</strong><span>Hair Botox · 2 months ago</span></div></div></div>
+    <div class="review-card fade-up d1"><div class="rv-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="rv-txt">"Nanoplastia treatment and highlights — definitely a must-visit. Vishal was extremely patient, hardworking and highly professional. Truly appreciated!"</p><div class="rv-author"><div class="rv-avatar">P</div><div class="rv-info"><strong>Pappu Biswas</strong><span>Nanoplastia + Highlights · 2 weeks ago</span></div></div></div>
+    <div class="review-card fade-up d2"><div class="rv-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="rv-txt">"Fantastic experience! Staff is incredibly professional and takes time to understand what you want. Clean, relaxing ambiance — great for the whole family."</p><div class="rv-author"><div class="rv-avatar">S</div><div class="rv-info"><strong>Shubham Pandit</strong><span>Local Guide · 2 months ago</span></div></div></div>
+    <div class="review-card fade-up"><div class="rv-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="rv-txt">"Prices are affordable and customer friendly staff. Great service, clean place, excellent haircut. Always a great experience — nice ambiance with soft music!"</p><div class="rv-author"><div class="rv-avatar">R</div><div class="rv-info"><strong>Regular Client</strong><span>Verified Google Review</span></div></div></div>
+    <div class="review-card fade-up d1"><div class="rv-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="rv-txt">"The atmosphere is premium, the staff is warm, and the results speak for themselves. Highly recommend for anyone in Nanded City!"</p><div class="rv-author"><div class="rv-avatar">A</div><div class="rv-info"><strong>Ananya S.</strong><span>Hair Color + Facial · 1 month ago</span></div></div></div>
+    <div class="review-card fade-up d2"><div class="rv-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="rv-txt">"The best salon in Sinhgad Road area without a doubt. Professional, hygienic, and consistently excellent results. We bring the entire family now!"</p><div class="rv-author"><div class="rv-avatar">M</div><div class="rv-info"><strong>Manoj Thakur</strong><span>Family Client · 3 months ago</span></div></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:var(--white)">
+  <div class="section-tag fade-up">Find Us</div>
+  <h2 class="section-title fade-up d1">Visit <span>Rich Class Salon</span></h2>
+  <p class="section-sub fade-up d2">Near Nanded City Gate, Sinhgad Road — easy access from Apple Residency and surrounding areas.</p>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-item fade-up"><div class="contact-ico">📍</div><div class="ct"><strong>Address</strong><p>Shop No 5, Apple Residency, Opp. Nanded City Gate, Sinhgad Road, Nanded, Pune — 411068</p></div></div>
+      <div class="contact-item fade-up d1"><div class="contact-ico">📞</div><div class="ct"><strong>Call Us</strong><a href="tel:+919960641834">099606 41834</a></div></div>
+      <div class="contact-item fade-up d2"><div class="contact-ico">💬</div><div class="ct"><strong>WhatsApp</strong><a href="https://wa.me/919960641834" target="_blank">Chat to Book an Appointment →</a></div></div>
+      <div class="contact-item fade-up d3"><div class="contact-ico">🕐</div><div class="ct"><strong>Hours</strong><p>Monday – Sunday: 8:30 AM – 9:00 PM</p></div></div>
+    </div>
+    <div class="map-wrap scale-in d1">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3784.5!2d73.8113!3d18.4520!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2eac4b8f0e9e9%3A0x0!2sRich%20Class%20Family%20Salon!5e0!3m2!1sen!2sin!4v1" allowfullscreen loading="lazy" title="Rich Class Family Salon"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="section-tag fade-up" style="justify-content:center">Ready?</div>
+  <h2 class="section-title fade-up d1" style="text-align:center">Transform Your Hair <span>Today</span></h2>
+  <p class="section-sub fade-up d2" style="text-align:center;margin:0 auto 40px">Join 302+ satisfied clients. Walk-ins welcome, appointments preferred.</p>
+  <div class="cta-btns fade-up d3">
+    <a href="https://wa.me/919960641834" target="_blank" class="btn-wa">💬 WhatsApp Us</a>
+    <a href="tel:+919960641834" class="btn-call-out">📞 Call 099606 41834</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div style="margin-bottom:14px"><a href="#" class="logo"><div class="logo-icon" style="background:var(--orange);color:var(--white)">RC</div><div class="logo-text" style="color:rgba(255,255,255,.65)">Rich Class<span style="color:rgba(255,255,255,.28)">Family Salon</span></div></a></div>
+      <p class="f-desc">Pune's destination for advanced hair treatments and premium grooming on Sinhgad Road, Nanded City.</p>
+      <div class="f-social"><a href="tel:+919960641834" class="soc">📞</a><a href="https://wa.me/919960641834" class="soc">💬</a></div>
+    </div>
+    <div><div class="f-head">Services</div><div class="f-links"><a href="#services">Nanoplastia Treatment</a><a href="#services">Hair Botox</a><a href="#services">Hair Color</a><a href="#services">Smoothening</a><a href="#services">Skin Treatments</a></div></div>
+    <div><div class="f-head">Quick Links</div><div class="f-links"><a href="#home">Home</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></div></div>
+    <div><div class="f-head">Visit Us</div><div class="f-links"><a href="#">Shop No 5, Apple Residency</a><a href="#">Opp. Nanded City Gate</a><a href="#">Sinhgad Road, Nanded</a><a href="#">Pune, Maharashtra 411068</a><a href="tel:+919960641834">📞 099606 41834</a></div></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 <strong>Rich Class Family Salon</strong>. All rights reserved.</p>
+    <p>Premium Family Salon · Sinhgad Road · Nanoplastia & Hair Botox</p>
+  </div>
+</footer>
+
+<div class="floating-dock">
+  <a href="https://wa.me/919960641834" target="_blank" class="float-btn float-wa">💬</a>
+  <a href="tel:+919960641834" class="float-btn float-call">📞</a>
+</div>
+<div class="mobile-sticky">
+  <a href="https://wa.me/919960641834" class="m-wa">💬 WhatsApp</a>
+  <a href="tel:+919960641834" class="m-call">📞 Call Now</a>
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BeautySalon","name":"Rich Class Family Salon","telephone":"+919960641834","address":{"@type":"PostalAddress","streetAddress":"Shop No 5, Apple Residency, Opp. Nanded City Gate, Sinhgad Road","addressLocality":"Nanded","addressRegion":"Maharashtra","postalCode":"411068","addressCountry":"IN"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"302"}}
+</script>
+
+<script>
+// ── INTRO ──────────────────────────────────
+const intro = document.getElementById('intro');
+setTimeout(() => { intro.classList.add('hide'); }, 2800);
+
+// ── CURSOR ─────────────────────────────────
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function loop(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button,.bento-card,.pricing-card,.review-card,.stylist-card,.sg-circle').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.classList.add('big');ring.classList.add('big')});
+  el.addEventListener('mouseleave',()=>{cur.classList.remove('big');ring.classList.remove('big')});
+});
+
+// ── BENTO MAGNETIC GLOW ────────────────────
+document.querySelectorAll('.bento-card').forEach(c=>{
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')});
+});
+
+// ── NAV SCROLL ─────────────────────────────
+const nav=document.getElementById('navbar');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>60));
+
+// ── MOBILE NAV ─────────────────────────────
+document.getElementById('hamburger').addEventListener('click',()=>document.getElementById('mobileNav').classList.add('open'));
+document.getElementById('closeNav').addEventListener('click',()=>document.getElementById('mobileNav').classList.remove('open'));
+function closeMob(){document.getElementById('mobileNav').classList.remove('open')}
+
+// ── SCROLL ANIMATIONS ──────────────────────
+// All animated elements start hidden via CSS class
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}});
+},{threshold:.08,rootMargin:'0px 0px -20px 0px'});
+document.querySelectorAll('.fade-up,.fade-left,.fade-right,.scale-in').forEach(el=>obs.observe(el));
+
+// ── SALON GRAPHIC STRIP ANIMATION ──────────
+const sgObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const items=e.target.querySelectorAll('.sg-item');
+      items.forEach((item,i)=>{
+        setTimeout(()=>{
+          item.style.opacity='1';
+          item.style.transform='translateY(0)';
+          item.style.transition=`opacity .5s ease, transform .5s ease`;
+          item.classList.add('vis');
+        },i*80);
+      });
+      sgObs.unobserve(e.target);
+    }
+  });
+},{threshold:.2});
+const sgRow=document.getElementById('sgRow');
+if(sgRow){
+  // Pre-hide items
+  sgRow.querySelectorAll('.sg-item').forEach(i=>{i.style.opacity='0';i.style.transform='translateY(20px)'});
+  sgObs.observe(sgRow);
+}
+
+// ── BEFORE/AFTER SLIDER ────────────────────
+const wrap=document.getElementById('baWrap'),after=document.getElementById('baAfter'),handle=document.getElementById('baHandle');
+let drag=false;
+function slide(p){p=Math.max(5,Math.min(95,p));after.style.clipPath=`inset(0 ${100-p}% 0 0)`;handle.style.left=p+'%'}
+slide(50);
+wrap.addEventListener('mousedown',()=>drag=true);
+handle.addEventListener('mousedown',e=>{drag=true;e.stopPropagation()});
+document.addEventListener('mouseup',()=>drag=false);
+document.addEventListener('mousemove',e=>{if(drag){const r=wrap.getBoundingClientRect();slide((e.clientX-r.left)/r.width*100)}});
+wrap.addEventListener('touchstart',()=>drag=true,{passive:true});
+document.addEventListener('touchend',()=>drag=false);
+document.addEventListener('touchmove',e=>{if(drag){const r=wrap.getBoundingClientRect();slide((e.touches[0].clientX-r.left)/r.width*100)}},{passive:true});
+let autoOn=true,dir=-1,pos=50;
+(function anim(){if(autoOn){pos+=dir*.3;if(pos<=20||pos>=80)dir*=-1;slide(pos)}requestAnimationFrame(anim)})();
+wrap.addEventListener('mousedown',()=>autoOn=false);
+wrap.addEventListener('touchstart',()=>autoOn=false,{passive:true});
+</script>
+</body>
+</html>
